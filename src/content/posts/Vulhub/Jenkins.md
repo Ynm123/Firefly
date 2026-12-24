@@ -2,7 +2,7 @@
 title: Jenkins
 published: 2026-11-24T14:00:00+08:00
 description: 全面解析 Jenkins 常见的未授权远程代码执行与文件读取漏洞。涵盖 CVE-2017-1000353（CLI SignedObject 反序列化绕过黑名单 RCE）、CVE-2018-1000861（Stapler 动态路由 + Groovy 沙盒绕过 RCE）、CVE-2024-23897（CLI args4j 任意文件读取）。
-image: images/Pasted image 20261124152609.png
+image: images/Pasted image 20261123173455.png
 tags:
   - Vulhub
   - CVE
