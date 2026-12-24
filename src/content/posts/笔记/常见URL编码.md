@@ -47,3 +47,12 @@ comment: true
 1. **空格编码**：标准 URL 百分号编码使用 `%20`；在表单提交（`application/x-www-form-urlencoded`）中，空格通常编码为 `+`。
 2. **保留字符**：`: / ? # [ ] @ ! $ & ' ( ) * + , ; =` 等字符在 URL 中具有特殊含义，作为普通数据使用时通常需要编码。
 3. **无需编码的字符**：英文字母（`A-Z`、`a-z`）、数字（`0-9`）以及 `- _ . ~` 属于 URL 非保留字符，通常不需要编码。
+
+<style>
+  /* 仅本篇生效：主题 markdown.css 里 .custom-md th/td 写死了 text-align: left，
+     这里用同选择器在页面内覆盖，让三列表格内容居中。 */
+  .custom-md th,
+  .custom-md td {
+    text-align: center;
+  }
+</style>
