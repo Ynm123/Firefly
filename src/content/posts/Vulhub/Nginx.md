@@ -218,7 +218,7 @@ Nginx 在配置别名（Alias）的时候，如果忘记加 `/`，将造成一�
 
 错误的配置文件示例：
 
-```
+```text wrap
 location /files {
     alias /home/;                              #原本的目的是为了让用户访问到/home/目录下的文件
 }
