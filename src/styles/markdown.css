@@ -167,8 +167,11 @@
 .custom-md {
   table {
     @apply my-4;
-    min-width: 100%;
-    width: max-content;
+    /* 表格跟随容器宽度（原来 width: max-content 会把宽表格撑出横向滚动条），
+       需要“宽表格横向滚动”的写法请改用单元格内换行，见下方 th/td 规则。 */
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     border-collapse: separate;
     border-spacing: 0;
     border-radius: calc(var(--radius-large) - 0.5rem);
@@ -187,9 +190,11 @@
   th,
   td {
     @apply px-3 py-2 text-left;
-    min-width: 120px;
+    min-width: 0;
     border: none;
     word-break: break-word;
+    /* 长串（payload、URL、函数名等）允许任意位置断行，配合表格 100% 宽度避免出现横向滚动条 */
+    overflow-wrap: anywhere;
 
     &:not(:last-child) {
       border-right: 1px solid var(--line-color);
