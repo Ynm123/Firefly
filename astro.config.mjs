@@ -48,6 +48,7 @@ import rehypeFigure from "./src/plugins/rehype-figure.mjs";
 import rehypeImageReferrerPolicy from "./src/plugins/rehype-image-referrerpolicy.mjs";
 import { rehypeMermaid } from "./src/plugins/rehype-mermaid.mjs";
 import { rehypePlantuml } from "./src/plugins/rehype-plantuml.mjs";
+import { rehypeTableColWidths } from "./src/plugins/rehype-table-col-widths.mjs";
 import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkImageGrid } from "./src/plugins/remark-image-grid.js";
@@ -309,6 +310,8 @@ export default defineConfig({
 				rehypeKatex,
 				[rehypeCallouts, { theme: siteConfig.post.rehypeCallouts.theme }],
 				rehypeSlug,
+				// 表格列宽：表头写 {8%} / {8% nowrap} 等标记时生成 colgroup（见插件内注释）
+				rehypeTableColWidths,
 				[rehypeCodeGroup, { assets: "none", labelResolver: fullEmojiResolver }],
 				[rehypeMermaid, mermaidConfig],
 				rehypePlantuml,

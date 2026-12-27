@@ -212,6 +212,30 @@
   tr:nth-child(even) td {
     @apply bg-(--btn-plain-bg-active);
   }
+
+  /* 列宽控制：表头里写 {8%}、{8% nowrap} 等标记时，rehype-table-col-widths 会生成
+     colgroup 并给表格加 .table-col-widths，这里用 fixed 布局让百分比宽度严格生效 */
+  table.table-col-widths {
+    table-layout: fixed;
+  }
+
+  /* nowrap 列：防止 500 这类数字被拆成两行 */
+  th.cell-nowrap,
+  td.cell-nowrap {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+
+  /* 窄屏（手机）回落为可换行，避免 nowrap 文本溢出单元格盖住相邻列 */
+  @media (max-width: 640px) {
+    th.cell-nowrap,
+    td.cell-nowrap {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+  }
 }
 
 body.wallpaper-transparent .custom-md {
