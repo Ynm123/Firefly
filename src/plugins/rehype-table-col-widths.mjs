@@ -1,4 +1,5 @@
 import { visit } from "unist-util-visit";
+import { extractText } from "./utils/extractText.js";
 
 /**
  * 表格列宽控制：在 Markdown 表格的「表头单元格」末尾写标记
@@ -9,6 +10,11 @@ import { visit } from "unist-util-visit";
  *   {8%}          百分比宽度（也可写 {120px}、{8rem}、{12ch}、{auto}）
  *   {8}           纯数字按百分比处理，等价于 {8%}
  *   {8% nowrap}   该列禁止换行（避免 500 被拆成 50 / 0 这种断行）
+ *
+ * 百分比只是「相对比例」：浏览器会把各列的百分比按比例归一化到表宽
+ * （20% + 30% 实际是 40% + 60%；60% + 60% 会被等比压成 50% + 50%），
+ * 允许写 >100% 的百分比。但「百分比之和 ≥ 100% 且还有没写宽度的列」时，
+ * 没写宽度的列会被压成 0 宽（看不见），构建期会打印警告提醒。
  *
  * 插件会：
  *   1. 移除表头里的 {...} 标记，保留原有文字；
@@ -49,7 +55,8 @@ function parseMarker(raw) {
 		if (!WIDTH_RE.test(normalized)) return null;
 		if (normalized.endsWith("%")) {
 			const percent = Number.parseFloat(normalized);
-			if (!(percent > 0 && percent <= 100)) return null;
+			// 允许 >100%：浏览器会按比例归一化，这里只挡 0 和负数
+			if (!(percent > 0)) return null;
 		}
 		width = normalized;
 	}
@@ -130,8 +137,41 @@ function getHeaderCells(table) {
 	return firstRow ? getCells(firstRow) : [];
 }
 
+/** 该列写死的宽度（`auto` 与未写标记都按「自适应」处理） */
+function fixedWidth(spec) {
+	if (!spec?.width || spec.width === "auto") return null;
+	return spec.width;
+}
+
+/**
+ * 校验并在构建期提示：
+ * 「写了宽度的列（按百分比计）合计 ≥ 100%」且「还有未写宽度的列」时，
+ * 未写宽度的列会被浏览器压成 0 宽（看不见），这里打印警告提醒作者修正。
+ */
+function warnAutoColumnCollapse(specs, headerCells, file) {
+	const percentSum = specs.reduce((sum, spec) => {
+		const width = fixedWidth(spec);
+		if (!width?.endsWith("%")) return sum;
+		return sum + Number.parseFloat(width);
+	}, 0);
+
+	const autoColumns = specs
+		.map((spec, index) => (fixedWidth(spec) ? 0 : index + 1))
+		.filter((column) => column > 0);
+
+	if (percentSum < 100 || autoColumns.length === 0) return;
+
+	const headers = headerCells
+		.map((cell) => extractText(cell).trim())
+		.join(" | ");
+	const where = file?.path ?? file?.history?.[0] ?? "";
+	console.warn(
+		`[rehype-table-col-widths] ${where ? `${where}: ` : ""}表格「${headers}」的百分比列宽合计为 ${percentSum}%（≥100%），但第 ${autoColumns.join("、")} 列没写宽度，这些列会被压成 0 宽看不见。请把百分比之和降到 100% 以下，或给所有列都写宽度。`,
+	);
+}
+
 export function rehypeTableColWidths() {
-	return (tree) => {
+	return (tree, file) => {
 		visit(tree, "element", (table) => {
 			if (table.tagName !== "table") return;
 			// 幂等：避免插件重复执行时重复插入 colgroup
@@ -161,15 +201,20 @@ export function rehypeTableColWidths() {
 				type: "element",
 				tagName: "colgroup",
 				properties: {},
-				children: specs.map((spec) => ({
-					type: "element",
-					tagName: "col",
-					properties: spec?.width ? { style: `width:${spec.width}` } : {},
-					children: [],
-				})),
+				children: specs.map((spec) => {
+					const width = fixedWidth(spec);
+					return {
+						type: "element",
+						tagName: "col",
+						properties: width ? { style: `width:${width}` } : {},
+						children: [],
+					};
+				}),
 			};
 			table.children.unshift(colgroup);
 			addClass(table, "table-col-widths");
+
+			warnAutoColumnCollapse(specs, headerCells, file);
 
 			// nowrap 列：给对应单元格加 .cell-nowrap
 			if (specs.some((spec) => spec?.nowrap)) {
