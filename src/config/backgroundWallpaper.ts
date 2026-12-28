@@ -39,14 +39,12 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 		// 桌面背景图片（支持单张或多张随机）
 		// desktop: "assets/images/DesktopWallpaper/d1.avif",
 		desktop: [
-			"https://wp.upx8.com/api.php?category=nature",
-			"https://wp.upx8.com/api.php?category=space",
+			"assets/images/DesktopWallpaper/宇宙1.jpg",
 		],
 		// 移动背景图片（支持单张或多张随机）
 		// mobile: "assets/images/MobileWallpaper/m1.avif",
 		mobile: [
-			"https://wp.upx8.com/api.php?category=nature",
-			"https://wp.upx8.com/api.php?category=space",
+			"assets/images/DesktopWallpaper/宇宙1.jpg",
 		],
 		// 背景视频播放地址
 		// 支持单个视频路径（字符串）或多个视频循环（数组，参考上面壁纸配置）
@@ -57,7 +55,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	// 横幅壁纸和全屏壁纸共享配置
 	common: {
 		// 壁纸遮罩暗度，让横幅文字显示更清晰，0-1之间，值越大越暗
-		dimOpacity: 0.2,
+		dimOpacity: 0,
 		// 多视频播放模式："order" 顺序循环，"random" 随机切换（仅当 playerUrl 为数组时生效）
 		playerMode: "random",
 		// 主页横幅文字
@@ -70,46 +68,24 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			titleSize: "4.5rem",
 			// 主页横幅副标题
 			subtitle: [
-				"Grep the stars, awk the galaxies",
-				"Ping 127.0.0.1 of the cosmos",
-				"Compiling dark matter... Done",
-				"Segmentation fault: reality not found",
-				"Redirecting stderr to /dev/blackhole",
-				"Bits whisper across light-years",
-				"Space is the ultimate stack trace",
-				"Quantum entanglement of logic and dreams",
-				"In the void, we deploy our first beacon",
-				"Cosmic latency: 13.8 billion years",
-				"We write our existence in code",
-				"Every star is a node in the network",
-				"The universe is the ultimate open source",
-				"From singularity to runtime",
-				"Echoes of the Big Bang in every compile",
-				"Navigating the infinite with a keyboard",
-				"Where algorithms meet nebulae",
-				"Deploying consciousness across galaxies",
-				"Debugging the fabric of spacetime",
-				"We are stardust, compiled into thought",
-				"Rivers are the system logs of the earth",
-				"Mountains cached in tectonic memory",
-				"Wind: a distributed message queue",
-				"Leaves falling, each a micro-service restarted",
-				"The forest runs on sunlight 2.0",
-				"Clouds are just floating JSON objects",
-				"The ocean compiles its waves every dawn",
-				"Birdsong: the most elegant API call",
-				"Raindrops are nature's packet loss",
-				"The earth's kernel is alive and well",
-				"The greatest algorithm has no bugs",
-				"Mountains are the original monoliths",
-				"Debugging the wind is futile",
-				"We are nature's way of observing itself",
-				"From soil to silicon, a gentle return",
-				"Canyons carved by time.log",
-				"Glaciers are the ultimate cold storage",
-				"Tectonic plates: the slowest merge request",
-				"Volcanoes are the system's core dumps",
-				"The desert stores ancient environment variables",
+				"Beyond the event horizon of imagination",
+				"Every infinity begins with a single bit",
+				"We are the universe, observing its own source code",
+				"Tracing the origin of everything to null",
+				"Reality is an elegant abstraction",
+				"Somewhere between chaos and creation",
+				"The cosmos has no documentation",
+				"Existence is an emergent property",
+				"Time is the only irreversible commit",
+				"An infinite loop called existence",
+				"Consciousness is the universe debugging itself",
+				"Before the first byte, there was silence",
+				"All things converge at the edge of infinity",
+				"The unknown is our favorite environment",
+				"Decoding the architecture of existence",
+				"Nothing is truly random in an infinite system",
+				"Every ending is another process fork",
+				"Perhaps infinity is just an unbounded variable"
 			],
 			// 主页横幅副标题字体大小
 			subtitleSize: "1.5rem",
@@ -123,7 +99,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 				// 删除速度（毫秒）
 				deleteSpeed: 50,
 				// 完全显示后的暂停时间（毫秒）
-				pauseTime: 3000,
+				pauseTime: 3500,
 			},
 			// 是否显示标题下方的链接图标
 			linksEnable: false,
