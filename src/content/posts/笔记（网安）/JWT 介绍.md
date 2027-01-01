@@ -4,7 +4,7 @@ published: 2026-12-26T10:00:00+08:00
 description: JWT 介绍
 tags:
   - 笔记
-category: 笔记
+category: 笔记（网安）
 draft: false
 pinned: false
 lang: zh-CN

@@ -4,7 +4,7 @@ published: 2026-12-27T09:00:00+08:00
 description: HTTP 响应码
 tags:
   - 笔记
-category: 笔记
+category: 笔记（网安）
 draft: false
 pinned: false
 lang: zh-CN
@@ -12,7 +12,6 @@ author: Ynm
 comment: true
 ---
 HTTP 响应码（Status Code）表示服务器对请求的处理结果。对你做 SRC、越权、注入、绕过来说，**不能只看“成功/失败”，更要看状态码 + 响应体长度 + 跳转目标 + 响应头**。
-
 
 
 ## 一、按大类速览

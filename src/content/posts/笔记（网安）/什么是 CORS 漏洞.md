@@ -4,7 +4,7 @@ published: 2026-12-25T12:00:00+08:00
 description: 什么是 CORS 漏洞
 tags:
   - 笔记
-category: 笔记
+category: 笔记（网安）
 draft: false
 pinned: false
 lang: zh-CN

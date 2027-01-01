@@ -4,7 +4,7 @@ published: 2026-12-25T10:00:00+08:00
 description: MySQL 报错注入冷门“载体函数”综述
 tags:
   - 笔记
-category: 笔记
+category: 笔记（网安）
 draft: false
 pinned: false
 lang: zh-CN

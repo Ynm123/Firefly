@@ -4,7 +4,7 @@ published: 2026-12-25T14:00:00+08:00
 description: Host 碰撞
 tags:
   - 笔记
-category: 笔记
+category: 笔记（网安）
 draft: false
 pinned: false
 lang: zh-CN

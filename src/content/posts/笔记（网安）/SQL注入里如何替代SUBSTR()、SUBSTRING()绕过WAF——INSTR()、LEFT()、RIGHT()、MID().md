@@ -4,7 +4,7 @@ published: 2026-12-25T09:00:00+08:00
 description: SQL注入里如何替代SUBSTR()、SUBSTRING()绕过WAF
 tags:
   - 笔记
-category: 笔记
+category: 笔记（网安）
 draft: false
 pinned: false
 lang: zh-CN
